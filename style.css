@@ -35,7 +35,7 @@ body {
 }
 
 .stats span {
-  background: #292f3b;
+  background: #202020;
   padding: 10px 18px;
   border-radius: 8px;
   color: #8fc5ff;
@@ -66,9 +66,9 @@ section {
 }
 
 input {
-  background: #202530;
+  background: #121212;
   color: white;
-  border: 1px solid #394253;
+  border: 1px solid #393939;
   border-radius: 8px;
   padding: 11px 14px;
   outline: none;
@@ -81,8 +81,8 @@ input {
 }
 
 .badge {
-  background: #1c212b;
-  border: 1px solid #303847;
+  background: #121212;
+  border: 1px solid #303030;
   border-radius: 10px;
   min-height: 145px;
   padding: 15px 8px;
@@ -99,22 +99,19 @@ input {
 .badge:hover {
   transform: translateY(-5px);
   border-color: #5c9dff;
-  background: #252d3b;
-}
-
-.badge img {
-  object-fit: contain;
-  image-rendering: auto;
+  background: #202020;
 }
 
 .large .badge img {
   width: 96px;
   height: 96px;
+  object-fit: contain;
 }
 
 .small .badge img {
   width: 64px;
   height: 64px;
+  object-fit: contain;
 }
 
 .badge span {
