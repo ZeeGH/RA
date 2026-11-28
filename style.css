@@ -275,3 +275,19 @@ footer a:hover { text-decoration: underline; }
   .nav-tab { flex: 1 1 auto; }
   .content-view { padding: 24px; }
 }
+
+
+/* Gold hover glow for every navigation section, including the active tab */
+.header-tabs .nav-tab:hover,
+.header-tabs .nav-tab:focus-visible,
+.header-tabs .nav-tab.active:hover,
+.header-tabs .nav-tab.active:focus-visible {
+  color: #ffc100;
+  border-color: #ffc100;
+  background: rgba(255, 193, 0, .09);
+  box-shadow:
+    0 0 6px rgba(255, 193, 0, .65),
+    0 0 14px rgba(255, 193, 0, .42),
+    0 0 26px rgba(255, 193, 0, .22);
+  text-shadow: 0 0 8px rgba(255, 193, 0, .65);
+}
