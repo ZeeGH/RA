@@ -170,6 +170,5 @@ document.addEventListener("keydown", event => {
 setupSettings();
 setupSearch("large-search", "large-gallery");
 setupSearch("small-search", "small-gallery");
-// These folders are inside RA/badges/.
-loadBadges("badges/large", "large-gallery", "large-count", 96);
-loadBadges("badges/small", "small-gallery", "small-count", 64);
+loadBadges("large", "large-gallery", "large-count", 96);
+loadBadges("small", "small-gallery", "small-count", 64);
