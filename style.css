@@ -5,7 +5,7 @@
 
 body {
   margin: 0;
-  background: #111318;
+  background: #0a0a0a;
   color: #eee;
   font-family: Arial, sans-serif;
 }
@@ -13,7 +13,7 @@ body {
 .hero {
   text-align: center;
   padding: 55px 20px;
-  background: #191d26;
+  background: #121212;
   border-bottom: 1px solid #303644;
 }
 
@@ -157,7 +157,7 @@ input {
 footer {
   text-align: center;
   padding: 30px;
-  background: #191d26;
+  background: #121212;
   color: #999;
 }
 
