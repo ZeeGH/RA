@@ -115,7 +115,7 @@ async function loadBadges(folder, galleryId, countId, size) {
 
       const image = document.createElement("img");
       image.src = file.download_url;
-      image.alt = name;
+      image.alt = "";
       image.width = size;
       image.height = size;
       image.loading = "lazy";
