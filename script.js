@@ -2,7 +2,7 @@ const OWNER = "ZeeGH";
 const REPO = "RA";
 const BRANCH = "main";
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
-const IMAGE_EXTENSIONS = /\\.(png|jpe?g|gif|webp)$/i;
+const IMAGE_EXTENSIONS = /\.(png|jpe?g|gif|webp)$/i;
 const BORDER_COLOR_KEY = "raIconBorderColor";
 const DEFAULT_BORDER_COLOR = "#ffff00";
 
@@ -11,20 +11,12 @@ const modalImage = document.getElementById("modal-image");
 const modalName = document.getElementById("modal-name");
 const modalConsole = document.getElementById("modal-console");
 
-function getBadgeName(filename) {
-  return filename.replace(/\\.[^.]+$/, "").replace(/[_-]+/g, " ").trim();
-}
-
-function getConsoleName(filename) {
-  const platforms = [
-    "PlayStation 5", "PlayStation 4", "PlayStation 3", "PlayStation 2",
-    "PlayStation", "PS5", "PS4", "PS3", "PS2", "Xbox Series X",
-    "Xbox One", "Xbox 360", "Xbox", "Nintendo Switch", "Wii U", "Wii",
-    "GameCube", "Nintendo 64", "SNES", "NES", "Game Boy Advance",
-    "Game Boy", "PC", "Steam"
-  ];
-  const lower = filename.toLowerCase();
-  return platforms.find(name => lower.includes(name.toLowerCase())) || "Console not specified";
+function getBadgeMetadata(filename) {
+  const stem = filename.replace(/\.[^.]+$/, "").trim();
+  const match = stem.match(/^(.*?)\s*\[([^\]]+)\]\s*$/);
+  return match
+    ? { name: match[1].trim(), consoleName: match[2].trim() }
+    : { name: stem, consoleName: "Console not specified" };
 }
 
 function applyBorderColor(color) {
@@ -106,8 +98,7 @@ async function loadBadges(folder, galleryId, countId, size) {
     }
 
     for (const file of images) {
-      const name = getBadgeName(file.name);
-      const consoleName = getConsoleName(file.name);
+      const { name, consoleName } = getBadgeMetadata(file.name);
       const card = document.createElement("button");
       card.type = "button";
       card.className = "badge";
@@ -120,6 +111,11 @@ async function loadBadges(folder, galleryId, countId, size) {
       image.height = size;
       image.loading = "lazy";
       image.decoding = "async";
+      image.addEventListener("error", () => {
+        console.error("Badge image failed to load:", file.download_url);
+        card.classList.add("image-error");
+        image.remove();
+      }, { once: true });
 
       const tooltip = document.createElement("span");
       tooltip.className = "badge-tooltip";
@@ -174,5 +170,5 @@ document.addEventListener("keydown", event => {
 setupSettings();
 setupSearch("large-search", "large-gallery");
 setupSearch("small-search", "small-gallery");
-loadBadges("badges/large", "large-gallery", "large-count", 96);
-loadBadges("badges/small", "small-gallery", "small-count", 64);
+loadBadges("96x96", "large-gallery", "large-count", 96);
+loadBadges("64x64", "small-gallery", "small-count", 64);
