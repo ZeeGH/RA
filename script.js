@@ -96,3 +96,4 @@ setupSearch("small-search", "small-gallery");
 
 loadBadges("badges/large", "large-gallery", "large-count", 96);
 loadBadges("badges/small", "small-gallery", "small-count", 64);
+
