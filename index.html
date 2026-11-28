@@ -3,74 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
   <title>ZeeGH | Badge Gallery</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    <h1>🏆 Badge Collection</h1>
-    <p>A collection of achievements and badges</p>
-
-    <div class="stats">
-      <span id="large-count">0 Large Badges</span>
-      <span id="small-count">0 Small Badges</span>
-    </div>
-
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Badge Gallery home">
+      <span class="brand-mark">RA</span>
+      <span>BADGE ARCHIVE</span>
+    </a>
     <nav class="header-tabs" aria-label="Main navigation">
       <button class="nav-tab active" id="gallery-tab" type="button"
-              aria-controls="gallery-view" aria-selected="true">Gallery</button>
+              aria-controls="gallery-view" aria-selected="true">Badge Gallery</button>
       <button class="nav-tab" id="settings-tab" type="button"
               aria-controls="settings-view" aria-selected="false">Settings</button>
     </nav>
   </header>
 
   <main>
+    <section class="intro">
+      <p class="eyebrow">RETROACHIEVEMENTS COLLECTION</p>
+      <h1>Badge Gallery</h1>
+      <p class="intro-copy">A wall of game badges, collected in one place.</p>
+      <div class="stats" aria-live="polite">
+        <span><strong id="large-count">—</strong> 96×96 badges</span>
+        <span><strong id="small-count">—</strong> 64×64 badges</span>
+      </div>
+    </section>
+
     <div id="gallery-view">
-      <section>
+      <section class="gallery-section">
         <div class="section-heading">
-          <h2>Mastery Badges</h2>
-          <input id="large-search" type="search" placeholder="Search badges..." aria-label="Search mastery badges">
+          <div>
+            <p class="eyebrow">LARGE FORMAT</p>
+            <h2>96×96 Badges</h2>
+          </div>
+          <label class="search-wrap">
+            <span class="sr-only">Search 96 by 96 badges</span>
+            <input id="large-search" type="search" placeholder="Search badges…" autocomplete="off">
+          </label>
         </div>
-        <div id="large-gallery" class="gallery large"></div>
+        <div id="large-gallery" class="badge-wall large" aria-live="polite">
+          <p class="loading">Loading badges…</p>
+        </div>
       </section>
 
-      <section>
+      <section class="gallery-section">
         <div class="section-heading">
-          <h2>Achievement Badges</h2>
-          <input id="small-search" type="search" placeholder="Search badges..." aria-label="Search achievement badges">
+          <div>
+            <p class="eyebrow">COMPACT FORMAT</p>
+            <h2>64×64 Badges</h2>
+          </div>
+          <label class="search-wrap">
+            <span class="sr-only">Search 64 by 64 badges</span>
+            <input id="small-search" type="search" placeholder="Search badges…" autocomplete="off">
+          </label>
         </div>
-        <div id="small-gallery" class="gallery small"></div>
+        <div id="small-gallery" class="badge-wall small" aria-live="polite">
+          <p class="loading">Loading badges…</p>
+        </div>
       </section>
     </div>
 
     <section id="settings-view" class="settings-view" hidden>
-      <h2>Icon Settings</h2>
-      <p>Choose the border color used around all 96×96 and 64×64 badges.</p>
-
+      <p class="eyebrow">PERSONALIZE THE WALL</p>
+      <h2>Gallery Settings</h2>
+      <p>Choose the outline color used around every badge.</p>
       <div class="setting-row">
-        <label for="border-color">Badge border color</label>
+        <label for="border-color">Badge border</label>
         <input id="border-color" type="color" value="#ffff00">
         <output id="border-color-value" for="border-color">#FFFF00</output>
       </div>
-
-      <button id="reset-border-color" class="secondary-button" type="button">
-        Reset to yellow
-      </button>
+      <button id="reset-border-color" class="secondary-button" type="button">Reset to yellow</button>
     </section>
   </main>
 
-  <div id="modal" class="modal" role="dialog" aria-modal="true"
-       aria-labelledby="modal-name">
-    <button id="close" class="modal-close" type="button" aria-label="Close preview">&times;</button>
-    <img id="modal-image" alt="Badge preview">
-    <p id="modal-name"></p>
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-name" aria-hidden="true">
+    <button id="close" class="modal-close" type="button" aria-label="Close preview">×</button>
+    <div class="modal-content">
+      <img id="modal-image" alt="Badge preview">
+      <p id="modal-name"></p>
+      <p id="modal-console"></p>
+    </div>
   </div>
 
   <footer>
-    <p>Badge Gallery · ZeeGH</p>
-    <a href="https://github.com/ZeeGH/RA">View Repository</a>
+    <span>BADGE ARCHIVE</span>
+    <a href="https://github.com/ZeeGH/RA" target="_blank" rel="noopener noreferrer">View repository ↗</a>
   </footer>
-
   <script src="script.js"></script>
 </body>
 </html>
