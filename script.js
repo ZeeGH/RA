@@ -170,5 +170,5 @@ document.addEventListener("keydown", event => {
 setupSettings();
 setupSearch("large-search", "large-gallery");
 setupSearch("small-search", "small-gallery");
-loadBadges("96x96", "large-gallery", "large-count", 96);
-loadBadges("64x64", "small-gallery", "small-count", 64);
+loadBadges("large", "large-gallery", "large-count", 96);
+loadBadges("small", "small-gallery", "small-count", 64);
