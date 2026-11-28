@@ -1,0 +1,176 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #111318;
+  color: #eee;
+  font-family: Arial, sans-serif;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 20px;
+  background: #191d26;
+  border-bottom: 1px solid #303644;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin: 0 0 12px;
+}
+
+.hero p {
+  color: #aab2c0;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.stats span {
+  background: #292f3b;
+  padding: 10px 18px;
+  border-radius: 8px;
+  color: #8fc5ff;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+section {
+  margin-bottom: 55px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  border-left: 4px solid #5c9dff;
+  padding-left: 14px;
+}
+
+input {
+  background: #202530;
+  color: white;
+  border: 1px solid #394253;
+  border-radius: 8px;
+  padding: 11px 14px;
+  outline: none;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+  gap: 15px;
+}
+
+.badge {
+  background: #1c212b;
+  border: 1px solid #303847;
+  border-radius: 10px;
+  min-height: 145px;
+  padding: 15px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: .2s;
+  overflow-wrap: anywhere;
+}
+
+.badge:hover {
+  transform: translateY(-5px);
+  border-color: #5c9dff;
+  background: #252d3b;
+}
+
+.badge img {
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.large .badge img {
+  width: 96px;
+  height: 96px;
+}
+
+.small .badge img {
+  width: 64px;
+  height: 64px;
+}
+
+.badge span {
+  color: #c5cbd5;
+  font-size: 12px;
+  text-align: center;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(0,0,0,.92);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+  padding: 25px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal img {
+  max-width: 90vw;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+#close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #191d26;
+  color: #999;
+}
+
+footer a {
+  color: #70aaff;
+}
+
+@media(max-width: 550px) {
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
